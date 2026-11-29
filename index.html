@@ -63,6 +63,32 @@ dialog{color:var(--cream);border:1px solid #a48450;box-shadow:0 22px 90px #000c;
 #reveal[data-skin="postal-decorada"] #message{color:#fff6df;text-shadow:0 2px 5px #080f1c,0 0 18px #091b30;max-width:24ch;margin-inline:auto}
 #reveal[data-skin="postal-decorada"] .icon{background:#17283c;color:#fff6df;border-color:#e5d4a0}
 #reveal[data-skin="postal-decorada"] :is(.review-link,.day-resources .panelbtn){background:#152b42;color:#fff1cd;border-color:#b8a67f}
+
+.stage{min-height:0;overflow:hidden;background:#14251f!important}
+.stage .scene-photo{object-fit:contain;object-position:center!important}
+.stage::before{content:"";position:absolute;inset:-24px;background:var(--scene-fill) center / cover no-repeat;filter:blur(22px) brightness(.38);z-index:-4;pointer-events:none}
+.stage .board,.stage .board.tree{width:min(100vw,150svh);height:min(100svh,66.6667vw);margin:0}
+.stage .board .number{box-sizing:border-box;min-width:0;min-height:0;width:min(var(--tile-inline,14%),clamp(42px,9vw,140px));height:min(var(--tile-block,11%),clamp(40px,11svh,112px))}
+.stage .board .number .numlabel{font-size:clamp(.78rem,min(2.7svh,2.8vw),1.7rem)}
+.stage .board .number:hover:not([aria-disabled=true]){scale:none}
+@media (orientation:portrait){
+ .stage{min-height:100svh;height:auto;padding-top:calc(100vw * 2 / 3);display:block}
+ .stage .scene-photo{height:calc(100vw * 2 / 3);width:100%;object-fit:contain}
+ .stage .board,.stage .board.tree{box-sizing:border-box;display:flex;justify-content:center;align-content:flex-start;flex-wrap:wrap;gap:clamp(4px,1.5vw,10px);width:100%;height:auto;padding:10px 8px 18px;margin:auto;max-width:650px}
+ .stage .board .number{position:relative;inset:auto!important;transform:none;flex:0 0 calc((100% - 4 * clamp(4px,1.5vw,10px)) / 5);max-width:98px;height:clamp(48px,12vw,86px)}
+ .stage .board .number .numlabel{font-size:clamp(.92rem,3.6vw,1.45rem)}
+}
+html:fullscreen .xaulaia-signature,html.immersiu .xaulaia-signature,html:fullscreen body > header,html.immersiu body > header{display:none!important}
+html:fullscreen,html.immersiu{background:#14251f}
+#settingsTabs,#reviewDay,#reviewGame,#section-calendari > details,#iniciDocent{display:none!important}
+#settings .simplePlan{display:grid;gap:.75rem}
+.plan-fields{display:grid;gap:.7rem;grid-template-columns:minmax(7rem,.42fr) minmax(0,1fr)}
+.plan-fields label{display:grid;gap:.25rem;font-weight:650;min-width:0}
+.plan-fields select{width:100%;min-width:0;margin:0}
+#planPreview{white-space:pre-line;border-left:2px solid #d4ae70;padding:.25rem .65rem;margin:0}
+#planButtons{display:flex;gap:.45rem;flex-wrap:wrap}
+.plan-program{line-height:1.5;margin:.5rem 0 0;padding-inline-start:1.5rem}
+@media(max-width:460px){.plan-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -80,7 +106,15 @@ dialog{color:var(--cream);border:1px solid #a48450;box-shadow:0 22px 90px #000c;
   <div class="settings-tabs" id="settingsTabs" role="tablist" aria-label="Seccions de configuració"><button id="tab-escena" type="button" role="tab" aria-controls="section-escena" aria-selected="true" tabindex="0">Escena</button><button id="tab-calendari" type="button" role="tab" aria-controls="section-calendari" aria-selected="false" tabindex="-1">Calendari</button><button id="tab-activitats" type="button" role="tab" aria-controls="section-activitats" aria-selected="false" tabindex="-1">Activitats</button><button id="tab-so" type="button" role="tab" aria-controls="section-so" aria-selected="false" tabindex="-1">So</button><button id="tab-observacions" type="button" role="tab" aria-controls="section-observacions" aria-selected="false" tabindex="-1">Observacions</button><button id="tab-copies" type="button" role="tab" aria-controls="section-copies" aria-selected="false" tabindex="-1">Còpies</button></div>
  </header>
  <div class="settings-scroll" id="settingsScroll"><section id="section-escena" role="tabpanel" aria-labelledby="tab-escena"><div class="controls"><label>Escena<select id="skin"></select></label><label class="check"><input id="free" type="checkbox"> Mode assaig</label><label class="check"><input id="snowSetting" type="checkbox" checked> Neu animada</label></div>
-<p class="muted settings-intro">En mode aula s’obren els dies que ja han arribat. En mode assaig pots mostrar qualsevol targeta.</p><details id="looks"><summary>Mostra totes les escenes</summary><div id="skinGallery" class="skin-gallery"></div></details><div class="settings-group settings-fullscreen"><button type="button" class="panelbtn" id="fullScreen" title="Pantalla completa" aria-label="Pantalla completa">⛶ Pantalla completa</button></div></section><section id="section-calendari" role="tabpanel" aria-labelledby="tab-calendari" hidden><div class="settings-group" id="iniciDocent"><button id="quickManlleu" class="panelbtn primary" type="button">Prepara els 13 dies de Manlleu</button><p class="muted">Consignes de 2–5 minuts, sense material obligatori. Si només vols canviar una frase, edita-la a sota. Els dies fixats i els ja oberts es conserven.</p></div><details open><summary>Edita frases i dates</summary><div class="settings-group bar"><button id="school" class="panelbtn">Feiners · 1–21</button><button id="allDays" class="panelbtn">Tots els dies · 1–21</button><label class="sr" for="newDate">Nova data</label><input id="newDate" type="date"><button id="addDay" class="panelbtn">Afegeix data</button></div><p class="muted">Els feiners no descompten els festius: treu o canvia els del teu centre. Clica «Fixa» per protegir una frase.</p><div class="cyclebar"><label for="editorCycle">Curs recomanat</label><select id="editorCycle" class="cycle-control" aria-describedby="cycleHelp"></select></div><p id="cycleHelp" class="muted">El curs filtra les opcions i el sorteig. No canvia els dies que ja has preparat.</p><div id="daylist" class="daylist"></div></details><details><summary>Calendari escolar i inspiració</summary><div class="settings-group"><button id="schoolProfile" class="panelbtn" type="button">Carrega els 13 dies de Manlleu</button> <button id="challengeProfile" class="panelbtn" type="button">13 regals de Manlleu</button><p class="muted">El perfil de Manlleu ajusta les dates i conserva les frases coincidents. La proposta variada manté les frases que ja has fixat o obert. Desa un JSON abans de canviar de perfil.</p><p class="muted">Idees adaptades dels calendaris de <a target="_blank" rel="noopener" href="https://nrich.maths.org/advent-calendar-2025-primary">NRICH</a>, <a target="_blank" rel="noopener" href="https://education.theiet.org/campaigns/christmas-teaching-resources/make-an-advent-calendar">IET Education</a> i <a target="_blank" rel="noopener" href="https://www.st-john.lancs.sch.uk/advent-calendar-1/">St John’s Primary</a>. Els reptes i jocs són d’elaboració pròpia per a l’aplicació.</p></div></details></section><section id="section-activitats" role="tabpanel" aria-labelledby="tab-activitats" hidden><div class="settings-group" hidden><button id="settingsCourses" type="button" class="panelbtn">✦ Proves per cursos</button></div><details><summary>Barreja i imprescindibles</summary><div class="settings-group bar"><button type="button" class="panelbtn" id="openCriba">♥ Tria d’activitats</button><button class="panelbtn primary" id="random">🎲 Omple a l’atzar</button><button class="panelbtn" id="unlock" title="Desmarca només els dies fixats">Desfixa els dies</button></div><p class="muted">Els dies marcats amb «Fixa» i els que ja s’han obert es mantenen. El sorteig evita repetir activitats.</p><details id="essential"><summary>Tria activitats imprescindibles del repertori</summary><p class="muted">Marca les que vols que surtin i prem «Omple a l’atzar». Es repartiran entre els dies disponibles.</p><div class="bar"><input id="search" type="search" placeholder="Cerca activitats…" aria-label="Cerca activitats"><select id="category" hidden aria-label="Categoria"><option value="">Totes les categories</option></select></div><div class="cyclebar"><label for="catalogCycle">Curs recomanat</label><select id="catalogCycle" class="cycle-control"></select></div><p id="picked" class="muted"></p><div id="catalog" class="catalog"></div></details></details></section><section id="section-so" role="tabpanel" aria-labelledby="tab-so" hidden><div class="settings-group settings-sound"><label class="check"><input id="soundSetting" type="checkbox"> Campanetes de les targetes</label></div><details id="musicSettings" open><summary>Música de fons · Ginger</summary><div class="controls"><label>Peça<select id="musicTrack"></select></label><label>Volum <input id="musicVolume" type="range" min="5" max="30" step="1" value="10"><output id="volumeValue">10%</output></label><button id="musicPlay" class="panelbtn" type="button">Activa música de fons</button></div><p class="muted">Comença en silenci. Les cançons es reprodueixen des del reproductor existent de Ginger i necessiten connexió. Les targetes i els altres jocs funcionen sense connexió després de la primera càrrega.</p></details></section><section id="section-observacions" role="tabpanel" aria-labelledby="tab-observacions" hidden><p class="muted">Escriu una nota sobre el calendari o recupera les que ja tens.</p><details id="reviewSettings" open><summary>Notes i còpies</summary><div class="settings-group bar"><button class="panelbtn" id="reviewManage" type="button">Veure les notes</button><button class="panelbtn" id="reviewJSON" type="button" disabled>Descarrega JSON</button><button class="panelbtn" id="reviewPDF" type="button" disabled>Descarrega PDF</button><button class="panelbtn" id="reviewLoad" type="button" aria-describedby="reviewLoadHelp">Carrega observacions (només JSON)</button><input type="file" id="reviewFile" accept=".json,application/json" hidden></div><p class="muted" id="reviewLoadHelp">Per carregar observacions cal el fitxer JSON d’aquesta secció. El PDF és només per llegir o imprimir. El JSON del calendari és independent.</p><p class="panelstatus" id="reviewSettingsStatus" role="status"></p></details></section><section id="section-copies" role="tabpanel" aria-labelledby="tab-copies" hidden><details open><summary>Importa i desa el calendari (JSON)</summary><div class="settings-group bar"><button class="panelbtn" id="export">Descarrega JSON</button><button class="panelbtn" id="import">Carrega JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="muted">El progrés queda en aquest navegador. Si la pantalla es reinicia i esborra les dades, o comparteixes el mateix perfil amb un altre grup, descarrega un JSON i guarda’l al teu Drive amb el nom de la classe. Després el pots recuperar amb «Carrega JSON». No se sincronitza automàticament.</p></details></section></div>
+<p class="muted settings-intro">En mode aula s’obren els dies que ja han arribat. En mode assaig pots mostrar qualsevol targeta.</p><details id="looks"><summary>Mostra totes les escenes</summary><div id="skinGallery" class="skin-gallery"></div></details><div class="settings-group settings-fullscreen"><button type="button" class="panelbtn" id="fullScreen" title="Pantalla completa" aria-label="Pantalla completa">⛶ Pantalla completa</button></div></section><section id="section-calendari" aria-label="Calendari">
+<div class="simplePlan">
+ <div class="plan-fields"><label>Dia<select id="planDay"></select></label><label>Activitat<select id="planActivity"></select></label></div>
+ <p id="planPreview" aria-live="polite"></p>
+ <div id="planButtons"><button type="button" class="panelbtn primary" id="planAssign">Assigna al dia</button><button type="button" class="panelbtn" id="planAuto">Omple automàticament</button></div>
+ <p class="muted">El teu canvi queda fixat. L’opció automàtica deixa intactes els dies fixats i els oberts.</p>
+ <details><summary>Què toca cada dia?</summary><ol class="plan-program" id="planProgram"></ol></details>
+ <details><summary>Escena, so i mode assaig</summary><div id="planExtras"></div></details>
+</div><div class="settings-group" id="iniciDocent"><button id="quickManlleu" class="panelbtn primary" type="button">Prepara els 13 dies de Manlleu</button><p class="muted">Consignes de 2–5 minuts, sense material obligatori. Si només vols canviar una frase, edita-la a sota. Els dies fixats i els ja oberts es conserven.</p></div><details open><summary>Edita frases i dates</summary><div class="settings-group bar"><button id="school" class="panelbtn">Feiners · 1–21</button><button id="allDays" class="panelbtn">Tots els dies · 1–21</button><label class="sr" for="newDate">Nova data</label><input id="newDate" type="date"><button id="addDay" class="panelbtn">Afegeix data</button></div><p class="muted">Els feiners no descompten els festius: treu o canvia els del teu centre. Clica «Fixa» per protegir una frase.</p><div class="cyclebar"><label for="editorCycle">Curs recomanat</label><select id="editorCycle" class="cycle-control" aria-describedby="cycleHelp"></select></div><p id="cycleHelp" class="muted">El curs filtra les opcions i el sorteig. No canvia els dies que ja has preparat.</p><div id="daylist" class="daylist"></div></details><details><summary>Calendari escolar i inspiració</summary><div class="settings-group"><button id="schoolProfile" class="panelbtn" type="button">Carrega els 13 dies de Manlleu</button> <button id="challengeProfile" class="panelbtn" type="button">13 regals de Manlleu</button><p class="muted">El perfil de Manlleu ajusta les dates i conserva les frases coincidents. La proposta variada manté les frases que ja has fixat o obert. Desa un JSON abans de canviar de perfil.</p><p class="muted">Idees adaptades dels calendaris de <a target="_blank" rel="noopener" href="https://nrich.maths.org/advent-calendar-2025-primary">NRICH</a>, <a target="_blank" rel="noopener" href="https://education.theiet.org/campaigns/christmas-teaching-resources/make-an-advent-calendar">IET Education</a> i <a target="_blank" rel="noopener" href="https://www.st-john.lancs.sch.uk/advent-calendar-1/">St John’s Primary</a>. Els reptes i jocs són d’elaboració pròpia per a l’aplicació.</p></div></details></section><section id="section-activitats" role="tabpanel" aria-labelledby="tab-activitats" hidden><div class="settings-group" hidden><button id="settingsCourses" type="button" class="panelbtn">✦ Proves per cursos</button></div><details><summary>Barreja i imprescindibles</summary><div class="settings-group bar"><button type="button" class="panelbtn" id="openCriba">♥ Tria d’activitats</button><button class="panelbtn primary" id="random">🎲 Omple a l’atzar</button><button class="panelbtn" id="unlock" title="Desmarca només els dies fixats">Desfixa els dies</button></div><p class="muted">Els dies marcats amb «Fixa» i els que ja s’han obert es mantenen. El sorteig evita repetir activitats.</p><details id="essential"><summary>Tria activitats imprescindibles del repertori</summary><p class="muted">Marca les que vols que surtin i prem «Omple a l’atzar». Es repartiran entre els dies disponibles.</p><div class="bar"><input id="search" type="search" placeholder="Cerca activitats…" aria-label="Cerca activitats"><select id="category" hidden aria-label="Categoria"><option value="">Totes les categories</option></select></div><div class="cyclebar"><label for="catalogCycle">Curs recomanat</label><select id="catalogCycle" class="cycle-control"></select></div><p id="picked" class="muted"></p><div id="catalog" class="catalog"></div></details></details></section><section id="section-so" role="tabpanel" aria-labelledby="tab-so" hidden><div class="settings-group settings-sound"><label class="check"><input id="soundSetting" type="checkbox"> Campanetes de les targetes</label></div><details id="musicSettings" open><summary>Música de fons · Ginger</summary><div class="controls"><label>Peça<select id="musicTrack"></select></label><label>Volum <input id="musicVolume" type="range" min="5" max="30" step="1" value="10"><output id="volumeValue">10%</output></label><button id="musicPlay" class="panelbtn" type="button">Activa música de fons</button></div><p class="muted">Comença en silenci. Les cançons es reprodueixen des del reproductor existent de Ginger i necessiten connexió. Les targetes i els altres jocs funcionen sense connexió després de la primera càrrega.</p></details></section><section id="section-observacions" role="tabpanel" aria-labelledby="tab-observacions" hidden><p class="muted">Escriu una nota sobre el calendari o recupera les que ja tens.</p><details id="reviewSettings" open><summary>Notes i còpies</summary><div class="settings-group bar"><button class="panelbtn" id="reviewManage" type="button">Veure les notes</button><button class="panelbtn" id="reviewJSON" type="button" disabled>Descarrega JSON</button><button class="panelbtn" id="reviewPDF" type="button" disabled>Descarrega PDF</button><button class="panelbtn" id="reviewLoad" type="button" aria-describedby="reviewLoadHelp">Carrega observacions (només JSON)</button><input type="file" id="reviewFile" accept=".json,application/json" hidden></div><p class="muted" id="reviewLoadHelp">Per carregar observacions cal el fitxer JSON d’aquesta secció. El PDF és només per llegir o imprimir. El JSON del calendari és independent.</p><p class="panelstatus" id="reviewSettingsStatus" role="status"></p></details></section><section id="section-copies" role="tabpanel" aria-labelledby="tab-copies" hidden><details open><summary>Importa i desa el calendari (JSON)</summary><div class="settings-group bar"><button class="panelbtn" id="export">Descarrega JSON</button><button class="panelbtn" id="import">Carrega JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="muted">El progrés queda en aquest navegador. Si la pantalla es reinicia i esborra les dades, o comparteixes el mateix perfil amb un altre grup, descarrega un JSON i guarda’l al teu Drive amb el nom de la classe. Després el pots recuperar amb «Carrega JSON». No se sincronitza automàticament.</p></details></section></div>
  <p id="panelstatus" class="panelstatus settings-status" role="status"></p>
  <div class="compat-settings" hidden><button id="openCourses" type="button" class="panelbtn" aria-label="Obre les proves per cursos">✦ Proves per cursos</button><button id="musicToggle" aria-label="Música de fons de Ginger" aria-pressed="false" title="Música de fons de Ginger">♫</button><button id="sound" aria-label="Activa el so" title="Activa o desactiva el so" aria-pressed="false">♪</button><button id="reviewCorner" type="button" title="Escriu o revisa observacions">Observacions</button></div>
 </dialog>
@@ -132,7 +166,7 @@ const seeds=[0,14,7,22,9,37,23,24,30,43,16,17,5,1,38,10,47,31,15,27,57];
 const legacyEssentials={"1":"poem","2":"echolead","3":"chain","4":"chorus","6":"intro","8":"chain","14":"chorus","16":"conductor","19":"break","20":"wintertrot","32":"tinyplot","35":"future","39":"voices","40":"thankyou","47":"gesturecards","48":"thankyou","49":"playground","57":"invite","61":"snow","65":"origami","68":"family","70":"origami","72":"window","77":"shadowgift","82":"baubles","83":"codegift","84":"puzzlewinter","89":"starhunt","90":"lights","93":"freeze","94":"lanternpath","96":"shadowgift","97":"insulate","103":"bridgegift","104":"insulate","105":"shadowgift","106":"freeze","108":"lanternpath","109":"tinyplot","112":"window","113":"thankyou","114":"playground","115":"freeze","116":"intro","117":"chorus","118":"chain","119":"puzzlewinter","120":"lights","121":"snow","123":"wintertrot"};
 const giftIndex=new Map(bank.map((b,i)=>[b[2],i]));
  const isConsigna=id=>typeof id==='string'&&/^advent-(0[1-9]|[1-3][0-9]|4[0-3])$/.test(id);
- const simpleBank=new Set(['advent-02','advent-03','advent-04','advent-06','advent-10','advent-11','advent-12','advent-15','advent-18','advent-21','advent-23',...Array.from({length:13},(_,i)=>'advent-'+(31+i))]);
+ const simpleBank=new Set([...Array.from({length:13},(_,i)=>'advent-'+(31+i)),'advent-03','advent-04','advent-06','advent-10','advent-18']);
  const detailById=new Map(window.ADVENT_GIFTS.map(g=>[g[1],g]));
  const cycles={'1':'1r–2n · cicle inicial','2':'3r–4t · cicle mitjà','3':'5è–6è · cicle superior'};
  const shortCycle={'1':'1r–2n','2':'3r–4t','3':'5è–6è'};
@@ -310,7 +344,7 @@ function save(){
   const current=localStorage.getItem(key);
   if(current!==lastStored){
    lastStored=current;state=decode(current)||freshState();lastSaveIssue='stale';
-   queueMicrotask(()=>{try{render();renderDays();renderCatalog();if($('cribaDialog').open)renderCriba();}catch{}});
+   queueMicrotask(()=>{try{render();renderDays();renderCatalog();planRefresh();if($('cribaDialog').open)renderCriba();}catch{}});
    notice(staleNotice);return false;
   }
   const value=JSON.stringify(state);localStorage.setItem(key,value);lastStored=value;return true;
@@ -358,7 +392,7 @@ function generateGallery(){
 function paint(skin){
  if(lastScene===skin)return;
  lastScene=skin;
- $('scene').src=art[skin];
+ $('scene').src=art[skin];$('stage').style.setProperty('--scene-fill','url("'+art[skin]+'")');
  const a=$('atmosphere');a.replaceChildren();
  for(let i=0;i<26;i++){const p=elem('i');p.style.setProperty('--left',((i*37.53)%100)+'%');p.style.setProperty('--size',(1+(i%4)*.63)+'px');p.style.setProperty('--speed',(12+(i%7)*2)+'s');p.style.setProperty('--delay',(-i*1.6)+'s');a.append(p)}
 }
@@ -368,7 +402,7 @@ function layout(n,skin){
   let out=[];rows.forEach((ct,row)=>{if(!ct)return;const y=rows.length===1?57:18+row*72/(rows.length-1);const w=Math.min(81,19+row*13);for(let i=0;i<ct;i++)out.push([ct===1?50:50-w/2+i*w/(ct-1),y])});return out;
  }
  const landscape=innerWidth>560, cols=landscape?Math.min(6,Math.ceil(Math.sqrt(n*1.35))):Math.min(4,Math.ceil(Math.sqrt(n))),rows=Math.ceil(n/cols);
- const out=[];for(let r=0;r<rows;r++){const ct=Math.min(cols,n-r*cols);for(let i=0;i<ct;i++){const wobble=skin==='socks'?2*Math.sin(i*1.26):0;out.push([50+((i-(ct-1)/2)*(78/cols)),rows===1?51:(skin==='sky'?35+r*49/(rows-1):skin==='tio'?48+r*35/(rows-1):skin==='village'?31+r*55/(rows-1):skin==='socks'?18+r*69/(rows-1):20+r*64/(rows-1))+wobble])}}return out;
+ const out=[];for(let r=0;r<rows;r++){const ct=Math.min(cols,n-r*cols);for(let i=0;i<ct;i++){const wobble=0;out.push([50+((i-(ct-1)/2)*(78/cols)),rows===1?51:(skin==='sky'?35+r*49/(rows-1):skin==='tio'?48+r*35/(rows-1):skin==='village'?31+r*55/(rows-1):skin==='socks'?18+r*69/(rows-1):20+r*64/(rows-1))+wobble])}}return out;
 }
 function render(){
  const b=$('board');b.className='board '+state.skin;$('stage').dataset.skin=state.skin;
@@ -376,7 +410,7 @@ function render(){
  const schoolGrid=state.skin==='tree'&&state.days.every(d=>d.date.startsWith(first+'-12-')&&Number(d.date.slice(-2))<=21);
  const visible=schoolGrid?Array.from({length:21},(_,i)=>{const date=first+'-12-'+String(i+1).padStart(2,'0');return state.days.find(d=>d.date===date)||{date,gap:true}}):state.days;
  const pos=layout(visible.length,state.skin), now=today();
- const rows=pos.reduce((a,[x,y])=>{(a[y]??=[]).push(x);return a},{});const gaps=Object.values(rows).flatMap(r=>r.slice(1).map((x,i)=>x-r[i]));b.style.setProperty('--tree-max',(Math.min(100,...gaps)-1.1)+'%');
+ const rows=pos.reduce((a,[x,y])=>{(a[y]??=[]).push(x);return a},{});const gaps=Object.values(rows).flatMap(r=>r.slice(1).map((x,i)=>x-r[i]));const ys=[...new Set(pos.map(p=>p[1]))].sort((a,b)=>a-b);const gapY=Math.min(100,...ys.slice(1).map((y,i)=>y-ys[i]));b.style.setProperty('--tile-inline',Math.min(16,Math.min(100,...gaps)*.83)+'%');b.style.setProperty('--tile-block',Math.min(12,gapY*.8)+'%');
  b.replaceChildren();paint(state.skin);
  visible.forEach((d,i)=>{const locked=!state.free&&d.date>now, todayClass=d.date===now?' today':'',btn=elem('button',{type:'button',className:'number'+(d.opened?' done':'')+todayClass});const image=elem('img',{src:icon(state.skin,i),alt:'',draggable:false});btn.append(image,elem('span',{className:'numlabel'},Number(d.date.slice(-2))));btn.dataset.date=d.date;btn.style.cssText='left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;--ball:'+palette[(i*3+Math.floor(i/5))%palette.length];btn.setAttribute('aria-label',fullDate(d.date)+(d.opened?', obert':'')+(locked?', encara no disponible':''));if(d.gap){btn.classList.add('school-gap');btn.disabled=true;btn.setAttribute('aria-label',fullDate(d.date)+', no lectiu');btn.title='Dia no lectiu';}else if(locked)btn.setAttribute('aria-disabled','true');if(d.date===now)btn.setAttribute('aria-current','date');btn.addEventListener('click',()=>openDay(d,i));b.append(btn)});
  $('atmosphere').hidden=state.snow===false;$('snowSetting').checked=state.snow!==false;$('skin').value=state.skin;sceneSelection();$('free').checked=state.free;$('soundSetting').checked=state.sound;$('sound').setAttribute('aria-pressed',String(state.sound));$('sound').textContent=state.sound?'♫':'♪';$('sound').setAttribute('aria-label',state.sound?'Silencia el so':'Activa el so');syncCycle();syncCycle();renderPicked();
@@ -454,8 +488,17 @@ for(const control of document.querySelectorAll('.cycle-control')){
  }
  Object.entries(skins).forEach(([id,name])=>$('skin').append(elem('option',{value:id},name)));
 [...new Set(bank.map(a=>a[0]))].forEach(c=>$('category').append(elem('option',{value:c},c)));
-$('fullScreen').hidden=!document.documentElement.requestFullscreen;
-$('fullScreen').onclick=()=>{const change=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();change?.catch(()=>notice('Aquest navegador no permet la pantalla completa.'))};
+const immersive=()=>!!document.fullscreenElement||document.documentElement.classList.contains('immersiu');
+const syncFullscreen=()=>{$('fullScreen').textContent=immersive()?'↙ Surt de la vista immersiva':'⛶ Pantalla completa';$('fullScreen').setAttribute('aria-pressed',String(immersive()))};
+document.addEventListener('fullscreenchange',syncFullscreen);
+$('fullScreen').onclick=async()=>{
+ const root=document.documentElement;
+ if(document.fullscreenElement){await document.exitFullscreen?.();return}
+ if(root.classList.contains('immersiu')){root.classList.remove('immersiu');syncFullscreen();return}
+ $('settings').close();
+ try{if(root.requestFullscreen)await root.requestFullscreen();else root.classList.add('immersiu')}catch{root.classList.add('immersiu')}
+ syncFullscreen();
+};
 const settingsTabs=Array.from($('settingsTabs').querySelectorAll('[role="tab"]'));
 function showSettingsSection(index,focus=false){
  settingsTabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;$(tab.getAttribute('aria-controls')).hidden=!active});
@@ -470,7 +513,48 @@ settingsTabs.forEach((tab,i)=>{
   if(next===null)return;e.preventDefault();showSettingsSection(next,true)
  });
 });
-$('settingsBtn').onclick=()=>{$('panelstatus').textContent='';renderDays();renderCatalog();$('settings').showModal();showSettingsSection(1,true)};
+const planIds=[...simpleBank], planGift=id=>bank[giftIndex.get(id)];
+const planDay=$('planDay'),planActivity=$('planActivity');
+for(const id of planIds)planActivity.append(elem('option',{value:id},planGift(id)[3]));
+for(const id of ['section-escena','section-so']){const section=$(id);section.hidden=false;section.removeAttribute('role');section.removeAttribute('aria-labelledby');$('planExtras').append(section)}
+function planUpdatePreview(matchDay=false){
+ const d=state.days.find(d=>d.date===planDay.value);
+ if(matchDay&&simpleBank.has(d?.activity))planActivity.value=d.activity;
+ const gift=planGift(planActivity.value);
+ $('planPreview').textContent=gift?gift[1]:'';
+ $('planAssign').disabled=!d||d.opened;
+}
+function planRefresh(){
+ const prev=planDay.value;
+ planDay.replaceChildren(...state.days.map(d=>elem('option',{value:d.date},fullDate(d.date)+(d.opened?' · obert':d.fixed?' · fixat':''))));
+ planDay.value=state.days.some(d=>d.date===prev)?prev:(state.days.find(d=>!d.opened)?.date||state.days[0]?.date||'');
+ $('planAuto').disabled=!state.days.some(d=>!d.opened&&!d.fixed);
+ $('planProgram').replaceChildren(...state.days.map(d=>elem('li',{},fullDate(d.date)+': '+(d.title||planGift(d.activity)?.[3]||d.text.split('\n')[0]))));
+ planUpdatePreview(true);
+}
+function applyPlan(d,id,fixed){
+ const gift=planGift(id);
+ if(!d||!gift)return;
+ d.text=gift[1];d.activity=id;d.fixed=fixed;
+ for(const field of ['title','resources','minutes','materials','legacyCard'])delete d[field];
+}
+planDay.onchange=()=>planUpdatePreview(true);
+planActivity.onchange=()=>planUpdatePreview();
+$('planAssign').onclick=()=>{
+ const d=state.days.find(d=>d.date===planDay.value);
+ if(!d||d.opened||!simpleBank.has(planActivity.value))return;
+ applyPlan(d,planActivity.value,true);saved('Activitat desada per al '+fullDate(d.date)+'.');render();planRefresh();
+};
+$('planAuto').onclick=()=>{
+ const free=state.days.filter(d=>!d.opened&&!d.fixed),used=new Set(state.days.filter(d=>d.opened||d.fixed).map(d=>norm(d.text)));
+ if(!free.length)return;
+ const sequence=[...shuffle(planIds.filter(id=>!used.has(norm(planGift(id)[1])))),...shuffle(planIds.filter(id=>used.has(norm(planGift(id)[1]))))];
+ free.forEach((d,i)=>applyPlan(d,sequence[i%sequence.length],false));
+ saved('Hem omplert '+free.length+' dies. Els fixats i els oberts es mantenen.');render();planRefresh();
+};
+$('settingsBtn').onclick=()=>{
+ $('panelstatus').textContent='';planRefresh();$('section-copies').hidden=location.hash!=='#recupera';$('settings').showModal();planDay.focus();
+};
 $('closeSettings').onclick=()=>$('settings').close();$('closeReveal').onclick=()=>$('reveal').close();
 $('reveal').addEventListener('close',()=>{stopDance();$('dayResources').replaceChildren();$('dayResources').hidden=true;[...$('board').children].find(e=>e.dataset?.date===focusDay)?.focus({preventScroll:true})});
 $('skin').onchange=e=>{state.skin=e.target.value;saved('Escena desada.');render()};
