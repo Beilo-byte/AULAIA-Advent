@@ -97,14 +97,14 @@ html:fullscreen,html.immersiu{background:#14251f}
 #adventProfileLocation{font-size:.75rem;color:#e6d3ab}
 .advent-profile-fields{display:flex;align-items:end;gap:.45rem;flex-wrap:wrap}.advent-profile-fields label{display:grid;gap:.12rem;font-size:.8rem}.advent-profile-fields select{min-height:38px;min-width:4.35rem}.advent-profile-fields button{min-height:38px}.advent-profile-fields #adventGrade{min-width:9rem}#adventMigrateGroup{justify-self:start}
 @media (max-width:500px){.cover-settings{grid-auto-flow:row}.cover-settings button{justify-self:end}}
-</style><style>.advent-dance-options label{display:grid;gap:.2rem;text-align:left;font-size:.85rem}.advent-dance-options select{width:100%;max-width:100%;margin:0;font-size:1rem}.advent-dance-options{margin-bottom:.55rem}</style></head>
+</style><style>.advent-dance-options label{display:grid;gap:.2rem;text-align:left;font-size:.85rem}.advent-dance-options select{width:100%;max-width:100%;margin:0;font-size:1rem}.advent-dance-options{margin-bottom:.55rem}</style><style>.advent-return{margin:.85rem 0 0}.advent-return .panelbtn{min-height:44px}</style></head>
 <body>
 <main id="stage" class="stage" aria-label="Calendari d’Advent">
 <img id="scene" class="scene-photo" alt="" decoding="async"><div id="atmosphere" class="atmosphere" aria-hidden="true"></div>
 <div id="board" class="board" aria-label="Dies del calendari"></div></main>
 <div class="toolbar cover-settings" aria-label="Opcions"><span id="adventProfileBadge" class="advent-profile-badge">Sense grup</span><button id="settingsBtn" aria-label="Configura el calendari" title="Configura el calendari">⚙</button></div>
 <p class="toast" id="toast" role="status"></p>
-<dialog id="reveal" aria-labelledby="message"><div class="reveal-inner"><div class="star" aria-hidden="true">✦</div><p id="daymark" class="daymark"></p><h2 id="message"></h2><div id="dayResources" class="day-resources" hidden></div><div class="challenge-actions"><button id="doChallenge" type="button" hidden></button><button id="danceBeat" type="button" class="panelbtn" hidden>▶ 30 s de música</button><output id="danceStatus" role="status"></output></div><div id="adventMedia" hidden></div><button id="reviewDay" type="button" class="review-link">Observacions</button><button id="closeReveal" class="icon" aria-label="Tanca la targeta" title="Tanca">×</button></div></dialog>
+<dialog id="reveal" aria-labelledby="message"><div class="reveal-inner"><div class="star" aria-hidden="true">✦</div><p id="daymark" class="daymark"></p><h2 id="message"></h2><div id="dayResources" class="day-resources" hidden></div><div class="challenge-actions"><button id="doChallenge" type="button" hidden></button><button id="danceBeat" type="button" class="panelbtn" hidden>▶ 30 s de música</button><output id="danceStatus" role="status"></output></div><div id="adventMedia" hidden></div><button id="reviewDay" type="button" class="review-link">Observacions</button><div class="advent-return"><button id="returnCalendar" type="button" class="panelbtn">← Torna al calendari</button></div><button id="closeReveal" class="icon" aria-label="Tanca la targeta" title="Tanca">×</button></div></dialog>
 <dialog id="challenge" aria-labelledby="challengeTitle"><div class="challenge-card"><div class="challenge-top"><span id="challengeType"></span><div class="review-group"><button id="reviewGame" type="button">Observacions</button><button id="closeChallenge" type="button" aria-label="Torna a la targeta">×</button></div></div><h2 id="challengeTitle"></h2><div id="challengeBody"></div></div></dialog>
 
 <dialog id="settings" aria-labelledby="settingsTitle">
@@ -634,7 +634,7 @@ $('planAuto').onclick=()=>{
 $('settingsBtn').onclick=()=>{
  $('panelstatus').textContent='';syncProfileSelect();planRefresh();$('planBackupMenu').open=location.hash==='#recupera'||$('planBackupMenu').open;$('settings').showModal();(location.hash==='#recupera'?$('export'):planDay).focus();
 };
-$('closeSettings').onclick=()=>$('settings').close();$('closeReveal').onclick=()=>$('reveal').close();
+$('closeSettings').onclick=()=>$('settings').close();$('closeReveal').onclick=()=>$('reveal').close();$('returnCalendar').onclick=()=>$('reveal').close();
 $('reveal').addEventListener('close',()=>{stopDance();$('dayResources').replaceChildren();$('dayResources').hidden=true;[...$('board').children].find(e=>e.dataset?.date===focusDay)?.focus({preventScroll:true})});
 $('skin').onchange=e=>{state.skin=e.target.value;saved('Escena desada.');render()};
 $('free').onchange=e=>{state.free=e.target.checked;saved(state.free?'Mode assaig: no es marquen els dies com a oberts.':'Mode aula activat.');render()};
