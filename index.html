@@ -165,7 +165,7 @@ html:fullscreen,html.immersiu{background:#14251f}
 "use strict";
 const $=id=>document.getElementById(id), bank=JSON.parse($('bank').textContent), skins={tree:'Arbre de Nadal',postal:'Postals d’hivern','postal-decorada':'Postal decorada',quilt:'Manta amb butxaques',socks:'Mitjons de Reis',village:'Poble nevat',doors:'Calendari de finestres',gifts:'Regals sota l’arbre',bakery:'Taller de galetes',tio:'El racó del tió',sky:'L’observatori de l’estel'};
 const palette=['#a83747','#354f79','#276650','#9a5a22','#794578','#435a39','#972a56','#246572'];
-const legacyKey='advent-aula-v1', selectedProfileKey='advent-aula-v1:perfil-actiu', MAX=24;let focusDay=null,statusTimer,ctx;
+const legacyKey='advent-aula-v1', selectedProfileKey='advent-aula-v1:perfil-actiu', referenceProfileKey='advent-aula-v1:perfil-referencia', MAX=24;let focusDay=null,statusTimer,ctx;
 const localDate=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-');
 const today=()=>localDate(new Date());
 const fullDate=s=>new Intl.DateTimeFormat('ca-ES',{day:'numeric',month:'long'}).format(new Date(s+'T12:00:00'));
@@ -352,7 +352,18 @@ const profileKey=p=>validProfile(p)?legacyKey+':grup:'+p:legacyKey;
 const profileName=p=>{if(!validProfile(p))return 'Calendari original';const [g,l]=p.split('-');return gradeName(g)+(l==='S'?'':' '+l);};
 let activeProfile='',key=legacyKey,lastStored=null,state,lastSaveIssue='',profileStorageOk=true,profileEpoch=0;
 function readProfile(keyName){try{return {ok:true,value:localStorage.getItem(keyName)}}catch{return {ok:false,value:null}}}
+let referenceProfile='';
+function referenceGroup(seed=''){
+ const current=readProfile(referenceProfileKey);
+ if(validProfile(current.value))referenceProfile=current.value;
+ else if(!referenceProfile&&validProfile(seed)){
+  referenceProfile=seed;
+  try{localStorage.setItem(referenceProfileKey,seed)}catch{}
+ }
+ return referenceProfile;
+}
 const remembered=readProfile(selectedProfileKey);if(validProfile(remembered.value))activeProfile=remembered.value;
+referenceGroup(activeProfile);
 key=profileKey(activeProfile);const initialRead=readProfile(key);profileStorageOk=initialRead.ok;lastStored=initialRead.value;state=decode(lastStored)||freshState();
 function drawProfileStatus(){
  const badge=$('adventProfileBadge');if(!badge)return;
@@ -374,6 +385,11 @@ $('adventApplyGroup').onclick=()=>{
  if(next===activeProfile){syncProfileSelect();settingsMessage('Ja ets a «'+profileName(activeProfile)+'».');return}
  const nextKey=profileKey(next), target=readProfile(nextKey);
  if(!target.ok){profileStorageOk=false;syncProfileSelect();settingsMessage('No s’ha pogut obrir cap altre grup. Es conserva el calendari actual.');return}
+ const reference=referenceGroup();
+ if(next&&reference&&next!==reference&&!confirm('Aquest navegador té «'+profileName(reference)+'» com a grup de referència. Vols obrir «'+profileName(next)+'»? Cada grup conserva el seu calendari per separat.')){
+  syncProfileSelect();settingsMessage('Canvi cancel·lat. Ets a «'+profileName(activeProfile)+'».');return
+ }
+ referenceGroup(next);
  activeProfile=next;key=nextKey;lastStored=target.value;state=decode(lastStored)||freshState();profileEpoch++;
  try{localStorage.setItem(selectedProfileKey,activeProfile);profileStorageOk=true}catch{profileStorageOk=false}
  syncProfileSelect();refreshProfileCalendar();settingsMessage('Calendari actiu: «'+profileName(activeProfile)+'».');
