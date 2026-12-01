@@ -830,22 +830,27 @@ function adventSeek(){
  ['el Pare Noel','pare-noel','Busqueu a prop de les maletes.'],
  ['Melcior','melcior','Mireu les parades que queden a l’esquerra de la font.'],
  ['Gaspar','gaspar','Mireu sota les arcades, a prop d’un regal blau.'],
- ['Baltasar','baltasar','Mireu la gent que porta fanalets a la dreta del riu.']
+ ['Baltasar','baltasar','Mireu la gent que porta fanalets a la dreta del riu.'],
+ ['Rudolph i Baltasar','parella-1','Un mira la pista de gel i l’altre és vora el camí.'],
+ ['el Pare Noel i Gaspar','parella-2','Busqueu entre les parades de llibres, a banda i banda del carrer.'],
+ ['Melcior i Rudolph','parella-3','Mireu entre la gent que balla i a prop dels arbres nevats.'],
+ ['Baltasar i el Pare Noel','parella-4','Busqueu vora els carros i a prop del banc.'],
+ ['Gaspar i Melcior','parella-5','Busqueu a l’altra banda de l’arc i a prop de la parada d’estrelles.']
  ];
  const board=elem('section',{className:'seek-board'}),heading=elem('h3',{className:'seek-title'}),pic=elem('img',{className:'seek-img',width:1440,height:960,decoding:'async'});
  const controls=elem('div',{className:'seek-controls'});
  const button=(label)=>elem('button',{type:'button',className:'panelbtn'},label);
- const prev=button('← Anterior'),next=button('Següent →'),hint=button('Pista'),progress=elem('span',{className:'seek-progress'}),clue=elem('p',{className:'seek-clue',hidden:true}),error=elem('p',{className:'seek-clue',hidden:true},'La làmina no s’ha pogut carregar. Comproveu la connexió o torneu-la a obrir.');
+ const prev=button('← Anterior'),next=button('Següent →'),hint=button('Pista'),other=button('Ronda 2 · Parelles'),progress=elem('span',{className:'seek-progress'}),clue=elem('p',{className:'seek-clue',hidden:true}),error=elem('p',{className:'seek-clue',hidden:true},'La làmina no s’ha pogut carregar. Comproveu la connexió o torneu-la a obrir.');
  heading.setAttribute('aria-live','polite');clue.id='seekClue';hint.setAttribute('aria-controls','seekClue');error.setAttribute('role','status');
  pic.onerror=()=>{error.hidden=false};pic.onload=()=>{error.hidden=true};
  let i=0;
  function show(){
   const [name,img,pista]=cards[i];heading.textContent='Trobeu '+name+'!';pic.alt='Làmina de cerca: trobeu '+name+'.';
-  error.hidden=true;pic.src='./assets/cerca/'+img+'.webp';progress.textContent=(i+1)+' / '+cards.length;
-  prev.disabled=i===0;next.textContent=i===cards.length-1?'Torna a començar':'Següent →';clue.hidden=true;clue.textContent=pista;hint.setAttribute('aria-expanded','false');
+  error.hidden=true;pic.src='./assets/cerca/'+img+'.webp';progress.textContent='Ronda '+(i<5?1:2)+' · '+(i%5+1)+' / 5';other.textContent=i<5?'Ronda 2 · Parelles':'Ronda 1 · Individuals';
+  prev.disabled=i%5===0;next.textContent=i===4?'Continua a la ronda 2 →':i===9?'Torna a començar':'Següent →';clue.hidden=true;clue.textContent=pista;hint.setAttribute('aria-expanded','false');
  }
- prev.onclick=()=>{if(i>0){i--;show()}};next.onclick=()=>{i=(i+1)%cards.length;show()};hint.onclick=()=>{clue.hidden=!clue.hidden;hint.setAttribute('aria-expanded',String(!clue.hidden))};
- controls.append(prev,progress,next,hint);board.append(heading,pic,error,controls,clue);adventMedia.append(board);adventMedia.hidden=false;show();
+ prev.onclick=()=>{if(i%5>0){i--;show()}};next.onclick=()=>{i=i===9?0:i+1;show()};other.onclick=()=>{i=i<5?5:0;show()};hint.onclick=()=>{clue.hidden=!clue.hidden;hint.setAttribute('aria-expanded',String(!clue.hidden))};
+ controls.append(prev,progress,next,hint,other);board.append(heading,pic,error,controls,clue);adventMedia.append(board);adventMedia.hidden=false;show();
 }
 function adventSpecial(type){
  clearAdventMedia();adventMediaAudio.controls=true;adventMediaAudio.onended=null;adventMediaAudio.ontimeupdate=null;adventMediaAudio.onseeked=null;
