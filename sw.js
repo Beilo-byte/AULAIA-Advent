@@ -1,11 +1,15 @@
 'use strict';
-const CACHE='advent-aula-static-pages-v6.4';
+const CACHE='advent-aula-static-pages-v6.5';
 const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./courses.css','./courses-data.js','./courses.js','./reptes.css','./reptes-data.js','./gifts-data.js','./reptes.js','./review.js','./review.css','./advent-audio.js?v=6.2','./perfil-manlleu.json',...Array.from({length:6},(_,i)=>'./audio/ball-'+(i+1)+'.mp3?v=6.2'),...['bakery','tio','sky','origami','snow','card','chalet','door','doors','envelope','gift-brick','gift-red','gifts','orb-gold','orb-red','pocket-green','pocket-red','postal','postal-decorada','quilt','sock-green','sock-red','socks','tree','village'].map(n=>'./assets/'+n+'.webp')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('advent-aula-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cached(request){
  const c=await caches.open(CACHE),hit=await c.match(request.url),range=request.headers.get('Range');
- if(!hit)return fetch(request);
+ if(!hit){
+  const response=await fetch(request);
+  if(!range&&response.ok&&new URL(request.url).pathname.includes('/assets/cerca/'))await c.put(request,response.clone()).catch(()=>{});
+  return response;
+ }
  if(!range)return hit;
  const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m||(!m[1]&&!m[2]))return fetch(request);
  const body=await hit.arrayBuffer(),size=body.byteLength;
