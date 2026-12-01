@@ -62,3 +62,20 @@ publicar ni gravar alumnat per fer cap activitat.
 ### Tria d’activitats
 
 A «Tria d’activitats» trobareu 30 consignes breus d’Advent. El cor marca preferides; la paperera exclou de les tries noves però permet recuperar cada proposta. No canvia cap dia assignat. La tria es desa en aquest navegador i es pot traslladar amb el seu JSON. Les proves per cursos continuen en un apartat separat.
+
+### Calendari per curs i grup (desembre de 2026)
+
+A «Configura el calendari» es tria I3–I5 o 1r–6è, amb lletra de grup opcional.
+L’etiqueta a la portada indica el calendari actiu. A la mateixa pantalla
+cada grup manté la seva programació i els dies oberts separats. El calendari
+anterior queda com a «Calendari original» i no es trasllada sense confirmar.
+
+«Còpies (JSON) i restauració» permet descarregar una còpia identificada,
+recuperar-la i restaurar les activitats inicials del grup actiu. El desament
+és automàtic al navegador d’aquest dispositiu, no al compte de Google.
+Per conservar una còpia al Drive, desa-hi manualment el JSON a Memòria
+d’Eines Pompeu → Calendari d’Advent → Infantil o Primària → el teu curs.
+
+El dia 2 les pistes originals es reprodueixen des de les fonts públiques
+existents i necessiten connexió; la base de karaoke es pot obrir des de
+l’equip. El dia 9 barreja sis fragments de cinc segons des d’aquest repo.
