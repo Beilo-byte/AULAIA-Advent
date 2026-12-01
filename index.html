@@ -121,6 +121,8 @@ html:fullscreen,html.immersiu{background:#14251f}
 .seek-controls .panelbtn{min-height:40px;padding:.32rem .65rem}
 .seek-progress{font-variant-numeric:tabular-nums;margin:0 .25rem;white-space:nowrap}
 .seek-clue{margin:0;font-size:.94rem}
+.seek-sheet .seek-clue{position:absolute;z-index:3;top:.55rem;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 1rem);box-sizing:border-box;padding:.42rem .7rem;border:1px solid #f0d98a;border-radius:.4rem;background:#142924f5;color:#fff4d6;font-size:clamp(.86rem,2vw,1.15rem);line-height:1.25;box-shadow:0 2px 12px #0008;pointer-events:none}
+
 @media(max-width:550px){.seek-controls .panelbtn{font-size:.83rem}.seek-progress{font-size:.85rem}}
 </style><style>
 .advent-return{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap}
@@ -905,7 +907,7 @@ function adventSeek(){
  const controls=elem('div',{className:'seek-controls'});
  const button=(label)=>elem('button',{type:'button',className:'panelbtn'},label);
  const prev=button('← Anterior'),next=button('Següent →'),hint=button('Pista'),other=button('Ronda 2 · Parelles'),pen=button('Dibuixa'),erase=button('Esborra'),zoom=button('⛶ Amplia'),progress=elem('span',{className:'seek-progress'}),clue=elem('p',{className:'seek-clue',hidden:true}),error=elem('p',{className:'seek-clue',hidden:true},'La làmina no s’ha pogut carregar. Comproveu la connexió o torneu-la a obrir.');
- heading.setAttribute('aria-live','polite');clue.id='seekClue';hint.setAttribute('aria-controls','seekClue');error.setAttribute('role','status');
+ sheet.append(clue);clue.setAttribute('role','status');heading.setAttribute('aria-live','polite');clue.id='seekClue';hint.setAttribute('aria-controls','seekClue');error.setAttribute('role','status');
  pic.onerror=()=>{error.hidden=false};pic.onload=()=>{error.hidden=true};
  let i=0,drawing=false,pointer=null;const strokes=cards.map(()=>[]),g=ink.getContext('2d'),rev=$('reveal');
  const paintInk=()=>{
@@ -935,10 +937,10 @@ function adventSeek(){
  function show(){
   const [name,img,pista]=cards[i];heading.textContent='Trobeu '+name+'!';pic.alt='Làmina de cerca: trobeu '+name+'.';
   error.hidden=true;pic.src='./assets/cerca/'+img+'.webp';progress.textContent='Ronda '+(i<5?1:2)+' · '+(i%5+1)+' / 5';other.textContent=i<5?'Ronda 2 · Parelles':'Ronda 1 · Individuals';
-  prev.disabled=i%5===0;next.textContent=i===4?'Continua a la ronda 2 →':i===9?'Torna a començar':'Següent →';clue.hidden=true;clue.textContent=pista;hint.setAttribute('aria-expanded','false');pointer=null;paintInk();
+  prev.disabled=i%5===0;next.textContent=i===4?'Continua a la ronda 2 →':i===9?'Torna a començar':'Següent →';clue.hidden=true;clue.textContent=pista;hint.setAttribute('aria-expanded','false');hint.textContent='Pista';pointer=null;paintInk();
  }
- prev.onclick=()=>{if(i%5>0){i--;show()}};next.onclick=()=>{i=i===9?0:i+1;show()};other.onclick=()=>{i=i<5?5:0;show()};hint.onclick=()=>{clue.hidden=!clue.hidden;hint.setAttribute('aria-expanded',String(!clue.hidden))};
- controls.append(prev,progress,next,other,hint,pen,erase,zoom);board.append(heading,sheet,error,controls,clue);adventMedia.append(board);adventMedia.hidden=false;show();
+ prev.onclick=()=>{if(i%5>0){i--;show()}};next.onclick=()=>{i=i===9?0:i+1;show()};other.onclick=()=>{i=i<5?5:0;show()};hint.onclick=()=>{clue.hidden=!clue.hidden;hint.setAttribute('aria-expanded',String(!clue.hidden));hint.textContent=clue.hidden?'Pista':'Amaga la pista'};
+ controls.append(prev,progress,next,other,hint,pen,erase,zoom);board.append(heading,sheet,error,controls);adventMedia.append(board);adventMedia.hidden=false;show();
 }
 function adventSpecial(type){
  clearAdventMedia();adventMediaAudio.controls=true;adventMediaAudio.onended=null;adventMediaAudio.ontimeupdate=null;adventMediaAudio.onseeked=null;
