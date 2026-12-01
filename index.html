@@ -614,7 +614,7 @@ function planRefresh(){
  $('planAuto').disabled=!state.days.some(d=>!d.opened&&!d.fixed);
   $('planProgram').replaceChildren(...state.days.map(d=>{
    const li=elem('li'),row=elem('div',{className:'plan-program-row'});
-   const label=elem('span',{},fullDate(d.date)+': '+(d.title||planGift(updatedManlleuActivity(d)||d.activity)?.[3]||shownDayText(d).split('\n')[0]));
+   const label=elem('span',{},fullDate(d.date)+': '+(planGift(updatedManlleuActivity(d))?.[3]||d.title||planGift(d.activity)?.[3]||shownDayText(d).split('\n')[0]));
    const button=elem('button',{type:'button',className:'panelbtn plan-info',title:'Mostra el resum'},'ⓘ');
    button.setAttribute('aria-label','Resum de l’activitat del '+fullDate(d.date));button.setAttribute('aria-haspopup','dialog');
    button.onclick=()=>showActivityInfo(d,challengeType(d));row.append(label,button);li.append(row);return li;
@@ -754,11 +754,13 @@ function adventTrackList(){
 let adventDanceCtx, adventDanceCache, stopAdventMix=()=>{};
 const oldDancePhrases=new Set(["Balleu 30 segons al vostre lloc, com us vingui de gust. Cada cop que canviï el ritme, canvieu un moviment. També es pot ballar assegut.","Premeu «Barreja i balla» i balleu lliurement. La música canvia cada cinc segons: podeu inventar un pas nou cada cop que soni una altra nadala."]);
 const dancePhrase="Balleu un minut! Cada deu segons sona una altra nadala: canvieu de pas quan canviï la música. Si voleu, ajusteu la durada i cada quant canvia abans de començar.";
-const oldManlleuDefaults={"2026-12-02":["advent-32","advent-44"],"2026-12-03":["advent-33","advent-45"],"2026-12-09":["advent-35","advent-46"],"2026-12-10":["advent-36","advent-47"],"2026-12-11":["advent-37","advent-48"],"2026-12-15":["advent-39","advent-51"],"2026-12-17":["advent-41","advent-49"],"2026-12-18":["advent-42","advent-50"]};
+const oldManlleuDefaults={"2026-12-02":["advent-32","advent-44"],"2026-12-03":["advent-33","advent-45"],"2026-12-09":["advent-35","advent-46"],"2026-12-10":["advent-36","advent-47"],"2026-12-11":["advent-37","advent-48"],"2026-12-14":["advent-38","advent-38"],"2026-12-15":["advent-39","advent-51"],"2026-12-17":["advent-41","advent-49"],"2026-12-18":["advent-42","advent-50"]};
 function updatedManlleuActivity(d){
- const ids=oldManlleuDefaults[d.date];if(!ids||d.legacyCard||d.title||Object.keys(d.resources||{}).length||(d.activity&&d.activity!==ids[0]))return null;
- const original=bank[giftIndex.get(ids[0])]?.[1];
- if(d.text===original||(ids[0]==='advent-35'&&oldDancePhrases.has(d.text))||(ids[0]==='advent-37'&&oldTioPhrases.has(d.text)))return ids[1];
+ const ids=oldManlleuDefaults[d.date];if(!ids||Object.keys(d.resources||{}).length||(d.activity&&d.activity!==ids[0]))return null;
+ const oldCard=bank[giftIndex.get(ids[0])];
+ const oldTitle=({'advent-35':'Trenta segons de ball','advent-38':'Animals del bosc nevat'})[ids[0]];
+ if(!oldCard||(d.title&&![oldCard[3],oldTitle].filter(Boolean).some(t=>norm(t)===norm(d.title))))return null;
+ if((ids[0]==='advent-38'&&norm(d.text)===norm('Feu el so d’un animal del bosc nevat. La resta ha d’endevinar quin és. Acabeu amb tots els animals sonant cinc segons.'))||norm(d.text)===norm(oldCard[1])||(ids[0]==='advent-35'&&oldDancePhrases.has(d.text))||(ids[0]==='advent-37'&&oldTioPhrases.has(d.text)))return ids[1];
  return null;
 }
 const oldTioPhrases=new Set(["Canteu junts la cançó del Caga tió a la taula de la classe. Quan hàgiu acabat, premeu «Sorpresa!» i descobriu què ha passat.", "Canteu la tornada del «Caga tió» sense picar la taula. Mireu què ha cagat… Res! «La taula no caga: tu l’has cagat a cops, pobra!»"]);
@@ -889,4 +891,4 @@ window.addEventListener('hashchange',followCribaLink);followCribaLink();
 ADVENT_COURSES.init(window.ADVENT_COURSE_DATA,art);
 
 </script><div class="xaulaia-signature no-print" role="note" aria-label="Signatura del projecte" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.42em;flex-wrap:wrap;width:fit-content;max-width:calc(100% - 16px);margin:8px auto;padding:3px 8px;border-radius:6px;background:#f5f3ec;color:#203b37;font:550 12px/1.45 system-ui,sans-serif"><span>Una aplicació de</span><a href="https://beilo-byte.github.io/AULAIA-MAIN/portal.html" aria-label="XAULAIA" style="display:inline-flex;align-items:center;gap:.045em;font:800 1em/1 system-ui,sans-serif;color:#203b37;text-decoration:none;white-space:nowrap"><span aria-hidden="true">X</span><span aria-hidden="true" style="display:inline-grid;place-items:center;flex:none;width:1.16129em;height:1.16129em;border-radius:50% 50% 16.6667% 50%;color:#203b37;background:#b7d9e7;font:italic bold .77em Georgia,serif">a</span><span aria-hidden="true">ULAIA</span></a></div>
-<script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
+<script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261201").catch(console.warn));}</script></body></html>
