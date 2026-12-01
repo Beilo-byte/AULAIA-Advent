@@ -714,7 +714,7 @@ $('settingsBtn').onclick=()=>{
  $('panelstatus').textContent='';syncProfileSelect();planRefresh();$('planBackupMenu').open=location.hash==='#recupera'||$('planBackupMenu').open;$('settings').showModal();(location.hash==='#recupera'?$('export'):planDay).focus();
 };
 $('closeSettings').onclick=()=>$('settings').close();$('closeReveal').onclick=()=>$('reveal').close();$('returnCalendar').onclick=()=>$('reveal').close();
-$('reveal').addEventListener('close',()=>{stopDance();$('dayResources').replaceChildren();$('dayResources').hidden=true;[...$('board').children].find(e=>e.dataset?.date===focusDay)?.focus({preventScroll:true})});
+$('reveal').addEventListener('close',()=>{if($('reveal').open)return;stopDance();$('dayResources').replaceChildren();$('dayResources').hidden=true;[...$('board').children].find(e=>e.dataset?.date===focusDay)?.focus({preventScroll:true})});
 $('skin').onchange=e=>{state.skin=e.target.value;saved('Escena desada.');render()};
 $('free').onchange=e=>{state.free=e.target.checked;saved(state.free?'Mode assaig: no es marquen els dies com a oberts.':'Mode aula activat.');render()};
 const setSound=s=>{state.sound=s;save();render();if(s)chime()};
@@ -954,7 +954,7 @@ function adventSpecial(type){
   message.setAttribute('role','status');button.onclick=()=>{message.hidden=false;button.hidden=true};adventMedia.append(button,message);adventMedia.hidden=false;
  }
 }
-$('reveal').addEventListener('close',()=>{clearAdventMedia();$('reveal').classList.remove('seek-mode');$('reveal').querySelector('.advent-confetti')?.remove()});
+$('reveal').addEventListener('close',()=>{if($('reveal').open)return;clearAdventMedia();$('reveal').classList.remove('seek-mode');$('reveal').querySelector('.advent-confetti')?.remove()});
 
 function setChallenge(d){const type=challengeType(d);$('danceBeat').hidden=true;adventSpecial(type);const b=$('doChallenge');b.hidden=isConsigna(type);b.textContent=ADVENT.label(type);ADVENT_REVIEW.track(d,type,skins[state.skin],ADVENT.title(type));b.onclick=isConsigna(type)?null:()=>ADVENT.open(type,d.text)}
 $('quickManlleu').onclick=()=>{
